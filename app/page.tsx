@@ -12,7 +12,7 @@ const newsreader = Newsreader({
 });
 
 type SupabaseEvent = {
-  slug: string;
+  slug: string | null;
   title: string;
   category: string;
   date: string;
@@ -38,9 +38,13 @@ function formatEventDate(value?: string) {
   }).format(new Date(`${value}T00:00:00Z`));
 }
 
+function hasValidSlug(slug?: string | null): slug is string {
+  return typeof slug === "string" && slug.trim().length > 0;
+}
+
 function toEventCard(event: SupabaseEvent, index: number): EventCardProps {
   return {
-    slug: event.slug,
+    slug: event.slug ?? undefined,
     category: event.category,
     date: event.date,
     eyebrow: index === 0 ? "Signal 01" : undefined,
@@ -76,9 +80,15 @@ function EventCard({ slug, category, date, eyebrow, headline, summary, tags, fea
             </span>
           ))}
         </div>
-        <Link href={`/understand/${slug}`} className="shrink-0 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-sm font-semibold text-[#111111] underline decoration-[#cfcfcf] underline-offset-4 transition-colors hover:text-[#1d4ed8] hover:decoration-[#1d4ed8]">
-          Understand <span aria-hidden="true">&rarr;</span>
-        </Link>
+        {hasValidSlug(slug) ? (
+          <Link href={`/understand/${slug}`} className="shrink-0 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-sm font-semibold text-[#111111] underline decoration-[#cfcfcf] underline-offset-4 transition-colors hover:text-[#1d4ed8] hover:decoration-[#1d4ed8]">
+            Understand <span aria-hidden="true">&rarr;</span>
+          </Link>
+        ) : (
+          <span role="status" className="shrink-0 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-sm font-semibold text-[#666666]">
+            Details unavailable
+          </span>
+        )}
       </div>
     </article>
   );
@@ -151,6 +161,10 @@ export default async function Home() {
     .order("date", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(5);
+
+  if (error) {
+    console.error("Failed to load homepage events from Supabase:", error.message);
+  }
 
   const events = !error && data?.length
     ? (data as SupabaseEvent[]).map(toEventCard)

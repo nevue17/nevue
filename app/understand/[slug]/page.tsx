@@ -118,7 +118,12 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
     .eq("slug", slug)
     .maybeSingle();
 
-  if (error || !data) notFound();
+  if (error) {
+    console.error("Failed to load event from Supabase:", error.message);
+    throw error;
+  }
+
+  if (!data) notFound();
 
   const event = data as SupabaseEvent;
   const sources = event.sources ?? [];

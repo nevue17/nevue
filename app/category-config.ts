@@ -6,21 +6,21 @@ export const categoryConfigs: Record<string, CategoryPageConfig> = {
   markets: {
     title: "Markets",
     description: "Track the forces moving prices, capital, and confidence.",
-    categories: [],
+    categories: ["Markets & Macro"],
   },
   business: {
     title: "Business",
     description: "Understand the companies and decisions shaping the economy.",
-    categories: [],
+    categories: ["Business & Technology", "Business & Trade"],
   },
   economy: {
     title: "Economy",
     description: "Follow the data, policy, and trends behind economic change.",
-    categories: [],
+    categories: ["Economy & Policy"],
   },
   global: {
     title: "Global",
     description: "See the developments connecting markets, countries, and people.",
-    categories: ["Global & Energy"],
+    categories: ["Global & Energy", "Global & Technology"],
   },
 };
