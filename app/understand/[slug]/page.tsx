@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 import Navigation from "../../components/Navigation";
+import Footer from "../../components/Footer";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     .from("events")
     .select("title, summary")
     .eq("slug", slug)
+    .eq("publication_status", "published")
     .maybeSingle();
 
   if (!event) return {};
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `/understand/${slug}`;
 
   return {
-    title,
+    title: `${event.title} ${String.fromCharCode(0x2014)} Nevue`,
     description,
     alternates: {
       canonical: url,
@@ -51,11 +50,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
   };
 }
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
-});
 
 type EventSource = {
   publisher?: string;
@@ -117,6 +111,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
     .from("events")
     .select("title, category, date, summary, what_happened, why_it_happened, how_it_works, why_it_matters, financial_impact, business_impact, market_impact, what_next, sources")
     .eq("slug", slug)
+    .eq("publication_status", "published")
     .maybeSingle();
 
   if (error) {
@@ -142,7 +137,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
               <span className="text-[#cfcfcf]">/</span>
               <time dateTime={event.date}>{formatDate(event.date)}</time>
             </div>
-            <h1 className={`${newsreader.className} mt-7 max-w-4xl text-[3.25rem] font-medium leading-[0.96] tracking-[-0.055em] sm:text-6xl lg:text-[6.5rem]`}>
+            <h1 className="font-display mt-7 max-w-4xl text-[3.25rem] font-medium leading-[0.96] tracking-[-0.055em] sm:text-6xl lg:text-[6.5rem]">
               {event.title}
             </h1>
             <p className="mt-8 max-w-2xl font-[Inter,ui-sans-serif,system-ui,sans-serif] text-lg leading-8 text-[#666666] md:text-xl">{event.summary}</p>
@@ -155,25 +150,25 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
             <div className="space-y-16 md:space-y-20">
               <section className="grid gap-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">01 / What Happened</p>
-                <div className="max-w-2xl"><h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em]`}>What Happened</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.what_happened}</p></div>
+                <div className="max-w-2xl"><h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em]">What Happened</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.what_happened}</p></div>
               </section>
               <section className="grid gap-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">02 / Why It Happened</p>
-                <div className="max-w-2xl"><h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em]`}>Why It Happened</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.why_it_happened}</p></div>
+                <div className="max-w-2xl"><h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em]">Why It Happened</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.why_it_happened}</p></div>
               </section>
               <section className="grid gap-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">03 / How It Works</p>
-                <div className="max-w-2xl"><h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em]`}>How It Works</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.how_it_works}</p></div>
+                <div className="max-w-2xl"><h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em]">How It Works</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.how_it_works}</p></div>
               </section>
               <section className="grid gap-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">04 / Why It Matters</p>
-                <div className="max-w-2xl"><h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em]`}>Why It Matters</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.why_it_matters}</p></div>
+                <div className="max-w-2xl"><h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em]">Why It Matters</h2><p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.why_it_matters}</p></div>
               </section>
 
               <section className="grid gap-5 border-t border-[#e5e5e5] pt-16 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10 md:pt-20">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">05 / Financial Impact</p>
                 <div className="max-w-2xl">
-                  <h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl`}>Financial Impact</h2>
+                  <h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl">Financial Impact</h2>
                   <div className="mt-8 grid gap-8 sm:grid-cols-2">
                     <ImpactPanel title="Financial Impact" body={event.financial_impact} />
                     <ImpactPanel title="Market Impact" body={event.market_impact} />
@@ -184,7 +179,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
               <section className="grid gap-5 border-t border-[#e5e5e5] pt-16 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10 md:pt-20">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">06 / Business Impact</p>
                 <div className="max-w-2xl">
-                  <h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl`}>Business Impact</h2>
+                  <h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl">Business Impact</h2>
                   <p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.business_impact}</p>
                 </div>
               </section>
@@ -192,7 +187,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
               <section className="grid gap-5 border-t border-[#e5e5e5] pt-16 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10 md:pt-20">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">07 / What Happens Next</p>
                 <div className="max-w-2xl">
-                  <h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl`}>What Happens Next</h2>
+                  <h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl">What Happens Next</h2>
                   <p className="mt-5 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-base leading-8 text-[#666666] md:text-lg">{event.what_next}</p>
                 </div>
               </section>
@@ -200,7 +195,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
               <section className="grid gap-5 border-t border-[#e5e5e5] pt-16 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10 md:pt-20">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1d4ed8]">08 / Sources</p>
                 <div className="max-w-2xl">
-                  <h2 className={`${newsreader.className} text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl`}>Sources &amp; Notes</h2>
+                  <h2 className="font-display text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl">Sources &amp; Notes</h2>
                   <div className="mt-8 font-[Inter,ui-sans-serif,system-ui,sans-serif]">
                     {sources.map((source) => (
                       <div key={`${source.publisher}-${source.title}`} className="flex flex-col border-t border-[#e5e5e5] py-4 text-sm leading-6 text-[#666666] sm:block">
@@ -225,25 +220,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
         </section>
       </article>
 
-      <footer className="border-t border-[#e5e5e5] bg-white font-[Inter,ui-sans-serif,system-ui,sans-serif]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 text-sm text-[#666666] lg:px-10 lg:py-12">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-sm">
-              <Link href="/" aria-label="Nevue home" className="inline-block">
-                <Image src="/nevue-logo.png" alt="Nevue" width={2172} height={724} className="h-7 w-auto object-contain" />
-              </Link>
-              <p className="mt-4 leading-6">Clarity for a changing world.</p>
-            </div>
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#111111]">
-              <Link href="/" className="transition-colors hover:text-[#1d4ed8]">About</Link>
-              <Link href="/" className="transition-colors hover:text-[#1d4ed8]">Sources / Methodology</Link>
-              <Link href="/" className="transition-colors hover:text-[#1d4ed8]">Privacy</Link>
-              <Link href="/" className="transition-colors hover:text-[#1d4ed8]">Terms</Link>
-            </nav>
-          </div>
-          <div className="border-t border-[#e5e5e5] pt-5 text-xs text-[#666666]">&copy; 2026 Nevue. All rights reserved.</div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

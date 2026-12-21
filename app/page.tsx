@@ -1,16 +1,10 @@
 ﻿import { supabase } from "../lib/supabase";
-import { events as fallbackEvents, type EventCardProps } from "./data/events";
-import Image from "next/image";
+import type { EventCardProps } from "./data/events";
 import Link from "next/link";
-import { Newsreader } from "next/font/google";
 import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
 
 export const dynamic = "force-dynamic";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
-});
 
 type SupabaseEvent = {
   slug: string | null;
@@ -66,7 +60,7 @@ function EventCard({ slug, category, date, eyebrow, headline, summary, tags, fea
           <span>{category}{eventDate && <><span className="mx-2 text-[#cfcfcf]">/</span>{eventDate}</>}</span>
           {eyebrow && <span className="text-[#1d4ed8]">{eyebrow}</span>}
         </div>
-        <h3 className={`${newsreader.className} mt-5 font-medium tracking-[-0.04em] text-[#111111] ${featured ? "max-w-2xl text-[2rem] leading-[1.04] sm:text-3xl md:text-[2.65rem]" : "text-xl leading-[1.12] md:text-[1.45rem]"}`}>
+        <h3 className={`font-display mt-5 font-medium tracking-[-0.04em] text-[#111111] ${featured ? "max-w-2xl text-[2rem] leading-[1.04] sm:text-3xl md:text-[2.65rem]" : "text-xl leading-[1.12] md:text-[1.45rem]"}`}>
           {headline}
         </h3>
         <p className={`mt-4 font-[Inter,ui-sans-serif,system-ui,sans-serif] leading-7 text-[#666666] ${featured ? "max-w-2xl text-base md:text-lg" : "text-sm md:text-[0.95rem]"}`}>
@@ -99,6 +93,7 @@ export default async function Home() {
   const { data, error } = await supabase
     .from("events")
     .select("slug, title, category, date, summary")
+    .eq("publication_status", "published")
     .order("date", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(5);
@@ -109,7 +104,7 @@ export default async function Home() {
 
   const events = !error && data?.length
     ? (data as SupabaseEvent[]).map(toEventCard)
-    : fallbackEvents;
+    : [];
   const featuredEvent = events[0];
   const supportingEvents = events.slice(1);
 
@@ -124,13 +119,13 @@ export default async function Home() {
             <div className="relative mx-auto max-w-4xl text-center">
               <div className="absolute -left-20 top-[21rem] hidden w-44 -rotate-6 rounded-[2px] border border-[#e5e5e5] bg-white p-4 text-left shadow-[0_18px_50px_rgba(17,17,17,0.06)] xl:block">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1d4ed8]">Editorial lens</p>
-                <p className={`${newsreader.className} mt-3 text-xl leading-tight text-[#111111]`}>What changed?</p>
+                <p className="font-display mt-3 text-xl leading-tight text-[#111111]">What changed?</p>
                 <p className="mt-3 text-xs leading-5 text-[#666666]">Start with the event, then follow its consequences.</p>
               </div>
 
               <div className="absolute -right-20 top-[19rem] hidden w-44 rotate-6 rounded-[2px] border border-[#e5e5e5] bg-white p-4 text-left shadow-[0_18px_50px_rgba(17,17,17,0.06)] xl:block">
                 <p className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1d4ed8]">Nevue method</p>
-                <p className={`${newsreader.className} mt-3 text-xl leading-tight text-[#111111]`}>Context over noise.</p>
+                <p className="font-display mt-3 text-xl leading-tight text-[#111111]">Context over noise.</p>
                 <div className="mt-4 flex items-end gap-1.5" aria-hidden="true">
                   <span className="h-5 w-1.5 bg-[#dbe5fb]" />
                   <span className="h-8 w-1.5 bg-[#93b2ef]" />
@@ -141,7 +136,7 @@ export default async function Home() {
               </div>
 
               <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1d4ed8]">Global events intelligence</p>
-              <h1 className={`${newsreader.className} mx-auto max-w-3xl text-[3.4rem] font-medium leading-[0.94] tracking-[-0.055em] text-[#111111] sm:text-6xl lg:text-[6.25rem] lg:leading-[0.96]`}>
+              <h1 className="font-display mx-auto max-w-3xl text-[3.4rem] font-medium leading-[0.94] tracking-[-0.055em] text-[#111111] sm:text-6xl lg:text-[6.25rem] lg:leading-[0.96]">
                 Understand the forces moving the world.
               </h1>
               <p className="mx-auto mt-8 max-w-2xl font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[1.05rem] leading-8 text-[#666666] md:text-xl">
@@ -177,7 +172,7 @@ export default async function Home() {
                       className="group/impact relative flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d4ed8] lg:block"
                     >
                       <span className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[10px] font-semibold tracking-[0.16em] text-[#1d4ed8]">{number}</span>
-                      <span className={`${newsreader.className} min-w-0 text-lg text-[#111111] transition-colors group-hover/impact:text-[#1d4ed8] lg:mt-3 lg:block lg:max-w-[10rem]`}>{label}</span>
+                      <span className="font-display min-w-0 text-lg text-[#111111] transition-colors group-hover/impact:text-[#1d4ed8] lg:mt-3 lg:block lg:max-w-[10rem]">{label}</span>
                       {index < 3 && <span className="ml-auto text-[#1d4ed8] transition-transform group-hover/impact:translate-x-1 lg:absolute lg:right-[-7px] lg:top-1/2 lg:-translate-y-1/2 lg:bg-white lg:px-1" aria-hidden="true">&rarr;</span>}
                     </Link>
                   </li>
@@ -197,41 +192,31 @@ export default async function Home() {
           <div className="mb-8 flex items-end justify-between gap-5 border-b border-[#e5e5e5] pb-5 md:mb-10">
             <div>
               <p className="mb-3 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1d4ed8]">The briefing</p>
-              <h2 className={`${newsreader.className} text-[2.75rem] font-medium tracking-[-0.045em] text-[#111111] sm:text-4xl md:text-5xl`}>What Matters Now</h2>
+              <h2 className="font-display text-[2.75rem] font-medium tracking-[-0.045em] text-[#111111] sm:text-4xl md:text-5xl">What Matters Now</h2>
             </div>
             <span className="hidden font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#666666] sm:block">05 signals</span>
           </div>
           <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
-            <div className="lg:row-span-2">
-              <EventCard {...featuredEvent} />
-            </div>
-            {supportingEvents.slice(0, 4).map((event) => (
-              <EventCard key={event.headline} {...event} />
-            ))}
+            {featuredEvent ? (
+              <>
+                <div className="lg:row-span-2">
+                  <EventCard {...featuredEvent} />
+                </div>
+                {supportingEvents.slice(0, 4).map((event) => (
+                  <EventCard key={event.headline} {...event} />
+                ))}
+              </>
+            ) : (
+              <p className="col-span-full border border-[#e5e5e5] p-6 font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[#666666]">
+                We couldn’t load the published briefings right now. Please try again shortly.
+              </p>
+            )}
           </div>
           </div>
         </section>
       </div>
 
-      <footer id="understand" className="border-t border-[#e5e5e5] bg-white font-[Inter,ui-sans-serif,system-ui,sans-serif]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 text-sm text-[#666666] lg:px-10 lg:py-12">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-sm">
-              <a href="#top" aria-label="Nevue home" className="inline-block">
-                <Image src="/nevue-logo.png" alt="Nevue" width={2172} height={724} className="h-7 w-auto object-contain" />
-              </a>
-              <p className="mt-4 leading-6">Clarity for a changing world.</p>
-            </div>
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#111111]">
-              <a href="#top" className="transition-colors hover:text-[#1d4ed8]">About</a>
-              <a href="#briefing" className="transition-colors hover:text-[#1d4ed8]">Sources / Methodology</a>
-              <a href="#top" className="transition-colors hover:text-[#1d4ed8]">Privacy</a>
-              <a href="#top" className="transition-colors hover:text-[#1d4ed8]">Terms</a>
-            </nav>
-          </div>
-          <div className="border-t border-[#e5e5e5] pt-5 text-xs text-[#666666]">&copy; 2026 Nevue. All rights reserved.</div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

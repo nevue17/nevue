@@ -38,7 +38,7 @@ export default function Navigation() {
             </Link>
           ))}
         </div>
-        <Link href="/#top" onClick={closeMobileMenu} className="hidden text-sm font-medium text-[#111111] transition-colors hover:text-[#1d4ed8] md:block">
+        <Link href="/about" onClick={closeMobileMenu} className="hidden text-sm font-medium text-[#111111] transition-colors hover:text-[#1d4ed8] md:block">
           About
         </Link>
         <details ref={mobileMenuRef} className="relative md:hidden">
@@ -67,7 +67,7 @@ export default function Navigation() {
             ))}
 
             <Link
-              href="/#top"
+              href="/about"
               onClick={closeMobileMenu}
               className="block border-t border-[#e5e5e5] px-3 py-2.5 text-sm font-medium text-[#111111] transition-colors hover:bg-slate-50"
             >

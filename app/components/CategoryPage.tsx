@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import Navigation from "./Navigation";
+import Footer from "./Footer";
 
 type EventRecord = {
   slug: string;
   title: string;
   category?: string | null;
   summary?: string | null;
-  description?: string | null;
 };
 
 export type CategoryPageConfig = {
@@ -21,7 +21,10 @@ export default async function CategoryPage({
 }: {
   config: CategoryPageConfig;
 }) {
-  const query = supabase.from("events").select("*");
+  const query = supabase
+    .from("events")
+    .select("slug, title, category, summary")
+    .eq("publication_status", "published");
   const { data, error } = config.categories.length
     ? await query.in("category", config.categories)
     : { data: [], error: null };
@@ -53,7 +56,7 @@ export default async function CategoryPage({
         </p>
         <h1
           style={{
-            fontFamily: "Newsreader, Georgia, serif",
+            fontFamily: "Georgia, 'Times New Roman', serif",
             fontSize: "clamp(42px, 7vw, 72px)",
             fontWeight: 400,
             letterSpacing: "-0.04em",
@@ -121,7 +124,7 @@ export default async function CategoryPage({
               </p>
               <h2
                 style={{
-                  fontFamily: "Newsreader, Georgia, serif",
+                  fontFamily: "Georgia, 'Times New Roman', serif",
                   fontSize: 30,
                   fontWeight: 400,
                   letterSpacing: "-0.02em",
@@ -131,15 +134,16 @@ export default async function CategoryPage({
               >
                 {event.title}
               </h2>
-              {(event.summary || event.description) && (
+              {event.summary && (
                 <p style={{ color: "#666", lineHeight: 1.55, margin: "16px 0 0" }}>
-                  {event.summary || event.description}
+                  {event.summary}
                 </p>
               )}
             </Link>
           ))
         )}
       </section>
+      <Footer />
     </main>
   );
 }
