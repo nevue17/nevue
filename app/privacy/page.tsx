@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import InfoPage from "../components/InfoPage";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Nevue",
+  description:
+    "Understand the data flows, third-party services, and privacy details currently identifiable in the Nevue application.",
+};
 
 export default function PrivacyPage() {
   return (

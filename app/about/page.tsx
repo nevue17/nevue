@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import InfoPage from "../components/InfoPage";
+
+export const metadata: Metadata = {
+  title: "About Nevue | Our Mission",
+  description:
+    "Learn how Nevue explains global events and their effects on finance, businesses, economies, and markets.",
+};
 
 export default function AboutPage() {
   return (

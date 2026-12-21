@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import InfoPage from "../components/InfoPage";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | Nevue",
+  description:
+    "Read the terms for Nevue's general informational and educational content, including its limits as financial or trading advice.",
+};
 
 export default function TermsPage() {
   return (

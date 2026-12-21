@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import InfoPage from "../components/InfoPage";
+
+export const metadata: Metadata = {
+  title: "Methodology | How Nevue Researches Global Events",
+  description:
+    "See how Nevue structures briefings, distinguishes facts from analysis and scenarios, selects sources, and handles corrections.",
+};
 
 export default function MethodologyPage() {
   return (

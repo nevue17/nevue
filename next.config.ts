@@ -15,7 +15,6 @@ const cspReportOnly = [
   "media-src 'none'",
   "worker-src 'self'",
   "manifest-src 'self'",
-  "upgrade-insecure-requests",
 ].join("; ");
 
 const nextConfig: NextConfig = {
