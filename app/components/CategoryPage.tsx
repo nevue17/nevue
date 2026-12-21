@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import Navigation from "./Navigation";
 
 type EventRecord = {
   slug: string;
@@ -29,6 +30,7 @@ export default async function CategoryPage({
 
   return (
     <main style={{ background: "#fff", color: "#111", minHeight: "100vh" }}>
+      <Navigation />
       <section
         style={{
           borderBottom: "1px solid #E5E5E5",

@@ -3,6 +3,7 @@ import { events as fallbackEvents, type EventCardProps } from "./data/events";
 import Image from "next/image";
 import Link from "next/link";
 import { Newsreader } from "next/font/google";
+import Navigation from "./components/Navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -94,66 +95,6 @@ function EventCard({ slug, category, date, eyebrow, headline, summary, tags, fea
   );
 }
 
-function CategoryLinks({ mobile = false }: { mobile?: boolean }) {
-  const links = [
-    { label: "Markets", href: "/markets" },
-    { label: "Business", href: "/business" },
-    { label: "Economy", href: "/economy" },
-    { label: "Global", href: "/global" },
-  ];
-
-  if (mobile) {
-    return (
-      <details className="relative md:hidden">
-        <summary
-          className="flex h-10 w-10 cursor-pointer list-none items-center justify-center text-[#111111] [&::-webkit-details-marker]:hidden"
-          aria-label="Open navigation"
-        >
-          <span className="sr-only">Open navigation</span>
-          <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
-            <span className="h-px w-full bg-current" />
-            <span className="h-px w-full bg-current" />
-            <span className="h-px w-full bg-current" />
-          </span>
-        </summary>
-
-        <div className="absolute right-0 top-12 z-10 w-48 border border-[#e5e5e5] bg-white p-2">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block px-3 py-2.5 text-sm font-medium text-[#666666] transition-colors hover:bg-slate-50 hover:text-[#111111]"
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <a
-            href="#top"
-            className="block border-t border-[#e5e5e5] px-3 py-2.5 text-sm font-medium text-[#111111] transition-colors hover:bg-slate-50"
-          >
-            About
-          </a>
-        </div>
-      </details>
-    );
-  }
-
-  return (
-    <div className="hidden items-center gap-8 md:flex">
-      {links.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          className="text-sm font-medium text-[#666666] transition-colors hover:text-[#111111]"
-        >
-          {item.label}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 export default async function Home() {
   const { data, error } = await supabase
     .from("events")
@@ -174,18 +115,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[#fafaf9] text-slate-950">
-      <nav className="border-b border-[#e5e5e5] bg-white font-[Inter,ui-sans-serif,system-ui,sans-serif]" aria-label="Main navigation">
-        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-8 px-6 lg:px-10">
-          <a href="#top" className="shrink-0">
-            <Image src="/nevue-logo.png" alt="Nevue" width={2172} height={724} className="h-8 w-auto object-contain" />
-          </a>
-          <CategoryLinks />
-          <a href="#top" className="hidden text-sm font-medium text-[#111111] transition-colors hover:text-[#1d4ed8] md:block">
-            About
-          </a>
-          <CategoryLinks mobile />
-        </div>
-      </nav>
+      <Navigation />
 
       <div id="top">
         <section className="relative isolate overflow-hidden border-b border-[#e5e5e5] bg-[#fafaf9]">

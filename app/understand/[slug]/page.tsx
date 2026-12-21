@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
+import Navigation from "../../components/Navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -130,16 +131,7 @@ export default async function UnderstandPage({ params }: { params: Promise<{ slu
 
   return (
     <main className="min-h-screen bg-white text-[#111111]">
-      <header className="border-b border-[#e5e5e5] bg-white">
-        <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
-          <Link href="/" className="text-xl font-bold tracking-[-0.055em] text-slate-950">
-            <Image src="/nevue-logo.png" alt="Nevue" width={2172} height={724} className="h-7 w-auto object-contain" />
-          </Link>
-          <Link href="/" className="font-[Inter,ui-sans-serif,system-ui,sans-serif] text-sm font-medium text-[#666666] underline decoration-[#cfcfcf] underline-offset-4 transition-colors hover:text-[#1d4ed8]">
-            <span aria-hidden="true">&larr;</span> Back to Nevue
-          </Link>
-        </div>
-      </header>
+      <Navigation />
 
       <article>
         <section className="border-b border-[#e5e5e5] bg-white">
